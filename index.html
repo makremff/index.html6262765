@@ -1,0 +1,564 @@
+<!-- PROD -->
+<!DOCTYPE html>
+
+<html lang="en-us">
+<head>
+<meta charset="utf-8"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<title>Biz Tycoon</title>
+<link href="TemplateData/sign.ico" rel="shortcut icon"/>
+<link href="TemplateData/style.css" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes" name="viewport"/>
+<!-- Logs -->
+<script>
+        (function () {
+        const buf = [];
+        const push = (lvl, msg) => buf.push({ t: Date.now(), lvl, msg: String(msg) });
+
+        const orig = { log: console.log, warn: console.warn, error: console.error };
+        console.log = (...a)=>{ push('log', a.join(' ')); orig.log.apply(console,a); };
+        console.warn = (...a)=>{ push('warn', a.join(' ')); orig.warn.apply(console,a); };
+        console.error = (...a)=>{ push('error', a.join(' ')); orig.error.apply(console,a); };
+
+        window.addEventListener('error', e=>{
+            push('js_error', `${e.message} @ ${e.filename}:${e.lineno}:${e.colno}\n${e.error?.stack||''}`);
+        });
+        window.addEventListener('unhandledrejection', e=>{
+            const r=e.reason; push('unhandled', (r && (r.stack||r.message||String(r))) || 'unhandledrejection');
+        });
+
+        window.__logbuf = buf;
+        window.__drainLogbuf = function (takeAll=true) {
+            const copy = buf.slice();
+            if (takeAll) buf.length = 0;
+            return copy;
+        };
+        })();
+    </script>
+<!-- Socket server init -->
+<script src="4.0.0/socket.io.js"></script>
+<script src="TemplateData/WallgramShowcaseLib.js"></script>
+<!-- Ads initialization -->
+
+
+<script>
+        document.addEventListener('touchmove', function(event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+<script src="lib/1.0.0/sonar__3d84a8cc.js"></script>
+<script async="" src="jt/7ac05abb15313bb124459ba8bf63b69d87aa49e0.js"></script>
+<script src="script__440958c2.html"></script>
+<script data-sdk="show_9296306" data-zone="9296306" src="sdk.js"></script>
+<script src="web/taddy.min.js"></script>
+<script>
+        window.onload = () => {
+            Taddy.init('04c69dc8d17b1bc580cec0f9e5fc74f2');
+            Taddy.ready()
+        };
+    </script>
+
+
+<script type="text/javascript">
+        window.TADS_WIDGET_ID = '692';
+        window.ADEXIUM_WIDGET_ID = 'a7960b82-ffbc-4281-acc0-283e190c2ee3';
+        window.ADEXIUM_DEBUG = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.AdexiumWidget) {
+                try {
+                    const adexiumWidget = new AdexiumWidget({wid: window.ADEXIUM_WIDGET_ID, adFormat: 'interstitial', debug: window.ADEXIUM_DEBUG});
+                    window.__adexiumPreInit = adexiumWidget;
+                } catch (e) {
+                    console.error('[Adexium Init] Failed to create AdexiumWidget instance:', e);
+                }
+            }
+        });
+    </script>
+<!-- Ton initialization -->
+<script src="@tonconnect/ui@2.0.12/dist/tonconnect-ui.min.js"></script>
+<script src="tonweb@0.0.66/dist/tonweb.js"></script>
+<!-- Analytics initialization -->
+<!-- <script>
+        const analyticsScript = document.createElement('script');
+        analyticsScript.src = "https://unpkg.com/@telegram-apps/analytics@1.3.13/dist/index.js";
+        analyticsScript.async = true;
+
+        analyticsScript.onload = () => {
+            telegramAnalytics.init({
+                token: 'eyJhcHBfbmFtZSI6IkJpelR5Y29vbiIsImFwcF91cmwiOiJodHRwcy8vdC5tZS9iaXp0eWNvb25fYm90IiwiYXBwX2RvbWFpbiI6Imh0dHBzOi8vYml6dHljb29uZ2FtZS5jb20vIn0=!fQGzXhnIbt6QG8Zgh4xgORjCUO2+qcWCiSbinwo+4Vg=',
+                appName: 'BizTycoon',
+            });
+        };
+
+        document.head.appendChild(analyticsScript);
+    </script> -->
+<!-- GameAnalytics -->
+<script>
+        (function(w,d,a,m){var s='script';var g='GameAnalytics';w[g]=w[g]||function(){(w[g].q=w[g].q||[]).push(arguments)},a=d.createElement(s),m=d.getElementsByTagName(s)[0];a.async=1;a.src='https://download.gameanalytics.com/js/GameAnalytics-2.1.3.min.js';m.parentNode.insertBefore(a,m)})(window,document);
+        
+        GameAnalytics("setEnabledInfoLog", true);
+        GameAnalytics("initialize", "3c409ad48b9dc89a8d65af38164b472f", "e618d788132b166d1c9e4c0c4ca8a2a7c4cb7981");
+    </script>
+<!-- End GameAnalytics -->
+<!-- Telegram init -->
+<script src="js/telegram-web-app.js"></script>
+<script>
+        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        if (isMobile) {
+            console.log("Mobile device detected");
+        } else {
+            console.log("Desktop device detected");
+        }
+
+        window.Telegram.WebApp.expand();
+        function expandMiniApp() {
+            console.log("Expanding Mini App...");
+            if (window.TelegramWebviewProxy) {
+                window.TelegramWebviewProxy.postEvent('web_app_expand', JSON.stringify({}));
+                if (isMobile)
+                   window.TelegramWebviewProxy.postEvent('web_app_request_fullscreen', JSON.stringify({}));
+                window.Telegram.WebApp.expand();
+            } else if (window.parent) {
+                const data = JSON.stringify({
+                    eventType: 'web_app_expand',
+                    eventData: {}
+                });
+                window.parent.postEvent('web_app_expand');
+                if (isMobile)
+                    window.parent.postEvent('web_app_request_fullscreen');
+            }
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(expandMiniApp, 10);
+        });
+    </script>
+<script src="richpartners/telegram/js/tg-ob.js"></script>
+<script>
+      window.TelegramAdsController = new TelegramAdsController();
+      window.TelegramAdsController.initialize({
+        pubId: "965276",
+        appId: "2041",
+        debug: false,
+      });
+    </script>
+<style>
+    #rotate-overlay {
+        display: none;
+        position: fixed; top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8);
+        color: white; font-size: 1.5em;
+        display: flex; align-items: center; justify-content: center;
+        z-index: 9999;
+    }
+    #log-dl-btn {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10000;
+
+        display: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+        font-weight: 600;
+
+        background: #222;
+        color: #fff;
+        opacity: 0.95;
+        cursor: pointer;
+    }
+
+    #log-dl-btn:hover {
+        background: #333;
+    }
+
+    #log-dl-btn[disabled] {
+        opacity: 0.4;
+        pointer-events: none;
+    }
+    </style>
+</head>
+<!-- Loading screen body -->
+<body>
+<div id="tads-container-692"></div>
+<div id="rotate-overlay"></div>
+<button id="log-dl-btn" style="display:none;">Download logs</button>
+<script>
+    var logBtn = document.getElementById('log-dl-btn');
+    var stuckTimer = null;
+
+    function armStuckTimer(){
+    if (stuckTimer) clearTimeout(stuckTimer);
+    stuckTimer = setTimeout(()=>{
+        if (!loadFinished) {
+        logBtn.style.display = 'block';
+        logBtn.disabled = false;
+        }
+    }, 35000);
+    }
+
+    logBtn.addEventListener('click', triggerDownloadLogs);
+
+    function triggerDownloadLogs(){
+        try {
+            if (window.unityInstance) {
+            window.unityInstance.SendMessage('LogDownload', 'OnDownloadLogsClicked'); 
+            return;
+            }
+        } catch(e) { }
+        downloadJsOnlyLogsFallback();
+    }
+
+    function downloadJsOnlyLogsFallback(){
+        try {
+            const arr = (window.__drainLogbuf && window.__drainLogbuf(false)) || [];
+            let out = '# JS early logs (fallback only)\n';
+            for (const it of arr){
+            const d = new Date(it.t || Date.now()).toISOString();
+            out += `[${d}] [js_${it.lvl||'log'}] ${String(it.msg||'')}\n`;
+            }
+            saveTextFile(`logs_${new Date().toISOString().replace(/[:.]/g,'-')}.log`, out);
+        } catch(e){
+            alert('ÐÐµ ÑÐ´Ð°Ð»Ð¾ÑÑ ÑÐ¾Ð±ÑÐ°ÑÑ Ð»Ð¾Ð³Ð¸ (fallback).');
+        }
+    }
+
+    function saveTextFile(name, text){
+        const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    }
+    armStuckTimer();
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (window.Telegram && Telegram.WebApp) {
+        Telegram.WebApp.ready();
+        }
+        initOrientationOverlay();
+    });
+
+    function initOrientationOverlay() {
+        const overlay = document.getElementById('rotate-overlay');
+        if (!overlay) return;
+
+        const lang = getUserLang();
+        const messages = {
+        en: 'Please rotate your device to portrait orientation',
+        ru: 'ÐÐ¾Ð¶Ð°Ð»ÑÐ¹ÑÑÐ°, Ð¿Ð¾Ð²ÐµÑÐ½Ð¸ÑÐµ ÑÑÑÑÐ¾Ð¹ÑÑÐ²Ð¾ Ð² Ð²ÐµÑÑÐ¸ÐºÐ°Ð»ÑÐ½Ð¾Ðµ Ð¿Ð¾Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ'
+        };
+        overlay.innerText = messages[lang] || messages.en;
+
+        window.addEventListener('orientationchange', checkOrientation);
+        window.addEventListener('resize', checkOrientation);
+        checkOrientation();
+    }
+
+    function getUserLang() {
+        if (window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe) {
+        const code = Telegram.WebApp.initDataUnsafe.user?.language_code;
+        if (code) return code;
+        }
+        const nav = navigator.language || navigator.userLanguage || 'en';
+        return nav.split('-')[0];
+    }
+
+    function checkOrientation() {
+        const overlay = document.getElementById('rotate-overlay');
+        const isLandscape = window.matchMedia("(orientation: landscape)").matches
+                            || Math.abs(window.orientation) === 90;
+        overlay.style.display = isLandscape ? 'flex' : 'none';
+    }
+    </script>
+<div class="unity-desktop" id="unity-container">
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+</div>
+<div id="custom-overlay">
+<img id="back-image" src="TemplateData/LoadingScreen/Cover.png"/>
+<div id="unity-loading-bar">
+<img id="unity-progress-bar-empty" src="TemplateData/LoadingScreen/SLOT.png"/>
+<img id="unity-progress-bar-full" src="TemplateData/LoadingScreen/Fill.png"/>
+</div>
+<div id="character-container">
+<img class="loading-text-sprite" src="TemplateData/LoadingScreen/LOADING_0.png"/>
+<img class="loading-text-sprite" src="TemplateData/LoadingScreen/LOADING_1.png"/>
+<img class="loading-text-sprite" src="TemplateData/LoadingScreen/LOADING_2.png"/>
+<img class="loading-text-sprite" src="TemplateData/LoadingScreen/LOADING_3.png"/>
+</div>
+</div>
+<div id="7ac05abb15313bb124459ba8bf63b69d87aa49e0"></div>
+<!-- Script part -->
+<script>
+        var container = document.querySelector("#unity-container");
+        var canvas = document.querySelector("#unity-canvas");
+        var loadingBar = document.querySelector("#unity-loading-bar");
+        var customOverlay = document.getElementById("custom-overlay");
+        var loadingTextSprites = document.querySelectorAll('.loading-text-sprite');
+        var progressBarFull = document.querySelector("#unity-progress-bar-full");
+        // var characterBackground = document.getElementById("characted-background");
+        // var characterSprites = document.querySelectorAll('.character-sprite');
+        // var loadingHint = document.getElementById('load-text');
+
+        // Animating text update
+        // const phrases = [
+        //     "Earning 10 000 bucks earns you 1 $BIZTY coin",
+        //     "Improve objects and workers to increase your income",
+        //     "Don't forget to collect passive income daily",
+        //     "The more expensive the resources are, the more income you get",
+        //     "Workers can get tired, walk up to them to wake them up",
+        //     "Buildings break down from time to time, go over to fix them",
+        //     "Open new businesses to generate even more income",
+        //     "Tops in the leagues get rewards every day",
+        //     "Businesses continue to generate passive income while you're in the game",
+        //     "For every friend you invite, you will receive a reward and earn a percentage of their income"
+        // ];
+
+        // let textIndex = 0;
+        // function updateParagraph() {
+        //     const randomIndex = Math.floor(Math.random() * phrases.length);
+        //     loadingHint.textContent = phrases[randomIndex];
+        // }
+        // updateParagraph();
+        // setInterval(updateParagraph, 10000);
+
+        // // Animating character
+        // let charactedIndex = 0;
+        // function updateCharacterSprites() {
+        //     characterSprites.forEach((sprite) => (sprite.style.display = 'none'));
+        //     characterSprites[charactedIndex].style.display = 'block';
+        //     charactedIndex = (charactedIndex + 1) % characterSprites.length;
+        // }
+        // setInterval(updateCharacterSprites, 250);
+
+        // Animating loading text
+        let loadingTextIndex = 0;
+        function updateLoadingTextSprites() {
+            loadingTextSprites.forEach((sprite) => (sprite.style.display = 'none'));
+            loadingTextSprites[loadingTextIndex].style.display = 'block';
+            loadingTextIndex = (loadingTextIndex + 1) % loadingTextSprites.length;
+        }
+        var loadTextInterval = setInterval(updateLoadingTextSprites, 500);
+
+        // Logging to backend
+        let userToken;
+        let unityTokenReady = false;
+        function lateLogin() {
+            var app = app || {};
+            var initData = window.Telegram.WebApp.initData;
+            var initDataObj = { init_data: initData };
+            var initDataJson = JSON.stringify(initDataObj);
+
+            if (initDataJson === undefined) {
+                console.log("Init data json is undefined");
+            }
+
+            app.postAuthRequest = function (authData, callback) {
+                const url = "https://bussines-sim-t82d6.ondigitalocean.app/api/login";
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: initDataJson
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        userToken = data.token;
+                        unityTokenReady = true;
+                        if (callback) callback(null, data);
+                    })
+                    .catch(error => {
+                        console.error("Error during authentication request:", error);
+                        if (callback) callback(error, null);
+                    });
+            };
+
+            app.postAuthRequest(function (error, response) {
+                if (error) {
+                    console.error("Error callback:", error);
+                } else {
+                    console.log("Success callback:", response);
+                }
+            });
+        }
+        lateLogin();
+
+        // ÐÐ¾Ð¼Ð¾ÑÐ½Ð¸ÐºÐ¸ Ð´Ð»Ñ GA
+        var loadFinished = false;
+        var downloadComplete = false;
+
+        // ÐÑÐ¾Ð¼ÐµÐ¶ÑÑÐ¾ÑÐ½ÑÐµ ÑÐµÐºÐ¿Ð¾Ð¸Ð½ÑÑ GA
+        var zeroSent = false;
+        var tenSent = false;
+        var quarterSent = false;
+        var halfSent = false;
+        var threeQuarterSent = false;
+
+        var overallStartTime = Date.now();
+        var downloadEndTime = 0;
+
+        /*
+        ÐÐ²ÐµÐ½ÑÑ GA:
+        TotalLoadingStages - Ð¾Ð±ÑÐ¸Ðµ ÑÑÐ°Ð´Ð¸Ð¸ Ð·Ð°Ð³ÑÑÐ·ÐºÐ¸ (1 - Start, 2 - Complete, 3 - Fail)
+        LoadingProgress:X - ÑÐµÐºÐ¿Ð¾Ð¸Ð½ÑÑ Ð·Ð°Ð³ÑÑÐ·ÐºÐ¸ + Ð²ÑÐµÐ¼Ñ ÐºÐ¾ÑÐ¾ÑÐ°Ñ Ð¿Ð¾ÑÑÐµÐ±Ð¾Ð²Ð°Ð»Ð¾ÑÑ Ð´Ð¾ Ð¸Ñ Ð´Ð¾ÑÑÐ¸Ð¶ÐµÐ½Ð¸Ñ
+        DownloadTime - Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÑÐµÑÑÑ ÐºÐ¾Ð³Ð´Ð° Ð±Ð¸Ð»Ð´ ÑÐºÐ°ÑÐ°Ð»ÑÑ(90%), ÑÐ°Ðº Ð¶Ðµ Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÑÐµÑ ÑÐºÐ¾Ð»ÑÐºÐ¾ Ð²ÑÐµÐ¼ÐµÐ½Ð¸ ÑÑÐ¾Ð´Ð¸Ñ Ð½Ð° Ð¡ÐÐÐ§ÐÐ£ Ð¸Ð³ÑÑ
+        SceneLoadTime - ÐºÐ°Ðº Ð´Ð¾Ð»Ð³Ð¾ Ð·Ð°Ð³ÑÑÐ¶Ð°Ð»Ð°ÑÑ ÑÑÐµÐ½Ð° (90%->100%)
+        TotalLoadingTime - ÑÐºÐ¾Ð»ÑÐºÐ¾ Ð²ÑÐµÐ¼ÐµÐ½Ð¸ ÑÑÐ»Ð¾ Ð½Ð° ÑÐºÐ°ÑÐºÑ + Ð·Ð°Ð¿ÑÑÐº Ð¸Ð³ÑÑ
+         */
+
+        // GA ProgressionEvent (1 = Start)
+        GameAnalytics("addProgressionEvent", 1, "TotalLoadingStages");
+
+        // Starting build
+        var buildUrl = "Build";
+        var loaderUrl = buildUrl + "/6fc44dd0e770fc7c6c39e1cd7fb13940.loader.js";
+        var config = {
+            dataUrl: buildUrl + "/37724b953bb26e680ba3aa4b0b8ae0be.data.br",
+            frameworkUrl: buildUrl + "/36e6dfb1dd519db149ecb004a94b5c6d.framework.js.br",
+            codeUrl: buildUrl + "/9ff58831d15b754adf2b9d2ccfd4521f.wasm.br",
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: "DefaultCompany",
+            productName: "motchi",
+            productVersion: "1.0",
+        };
+
+        config.print = (t) => { console.log("[U-PRINT]", t); };
+        config.printErr = (t) => { console.error("[U-ERROR]", t); };
+
+        if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+            container.className = "unity-mobile";
+            canvas.className = "unity-mobile";
+        } else {
+            canvas.style.width = "100%";
+            canvas.style.height = "100%";
+        }
+
+        loadingBar.style.display = "block";
+        var myGameInstance = null;
+        var unityInstance = null;
+        var script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = () => {
+            createUnityInstance(canvas, config, (progress) => {
+                progressBarFull.style.width = 100 * progress + "%";
+                    // --- CHECKPOINTS
+                    if (!zeroSent && progress >= 0) {
+                        zeroSent = true;
+                        GameAnalytics("addDesignEvent", "LoadingProgress:0", 0.0);
+                    }
+                
+                    if (!tenSent && progress >= 0.10) {
+                        tenSent = true;
+                        let elapsedSec = (Date.now() - overallStartTime) / 1000;
+                        GameAnalytics("addDesignEvent", "LoadingProgress:10", elapsedSec);
+                    }
+                
+                    if (!quarterSent && progress >= 0.25) {
+                        quarterSent = true;
+                        let elapsedSec = (Date.now() - overallStartTime) / 1000;
+                        GameAnalytics("addDesignEvent", "LoadingProgress:25", elapsedSec);
+                    }
+                    if (!halfSent && progress >= 0.5) {
+                        halfSent = true;
+                        let elapsedSec = (Date.now() - overallStartTime) / 1000;
+                        GameAnalytics("addDesignEvent", "LoadingProgress:50", elapsedSec);
+                    }
+                    if (!threeQuarterSent && progress >= 0.75) {
+                        threeQuarterSent = true;
+                        let elapsedSec = (Date.now() - overallStartTime) / 1000;
+                        GameAnalytics("addDesignEvent", "LoadingProgress:75", elapsedSec);
+                    }
+
+                    // -- DOWNLOAD COMPLETE
+                    if(!downloadComplete && progress >= 0.9) {
+                        downloadComplete = true;
+                        let loadTimeSec = (Date.now() - overallStartTime) / 1000;
+                        GameAnalytics("addDesignEvent", "LoadingProgress:90", loadTimeSec);
+                        GameAnalytics("addDesignEvent", "DownloadTime", loadTimeSec);
+                    }
+
+                    // --- COMPLETE LOADING ---
+                    if (progress >= 1 && !loadFinished) {
+                        loadFinished = true;
+                        let loadTimeSec = (Date.now() - overallStartTime) / 1000;
+                        GameAnalytics("addDesignEvent", "LoadingProgress:100", loadTimeSec);
+                        // GA ProgressionEvent (2 = Complete)
+                        GameAnalytics("addProgressionEvent", 2, "TotalLoadingStages");
+                        GameAnalytics("addDesignEvent", "TotalLoadingTime", loadTimeSec);
+
+
+                        let finishTime = Date.now();
+                        // ÐÑÐµÐ¼Ñ Ð½Ð° Ð·Ð°Ð³ÑÑÐ·ÐºÑ ÑÑÐµÐ½Ñ = (finishTime - downloadEndTime)
+                        // ÐÑÐ»Ð¸ downloadEndTime == 0 (Ð²Ð´ÑÑÐ³ Ð¿ÑÐ¾Ð³ÑÐµÑÑ Ð¿ÐµÑÐµÑÐºÐ¾ÑÐ¸Ð» Ð¼ÐµÐ½ÑÑÐµ 0.9),
+                        // ÑÐ¾ ÑÑÐµÐ½Ð° Ð½Ð°ÑÐ°Ð»Ð°ÑÑ Ð³ÑÑÐ·Ð¸ÑÑÑÑ "ÑÑÐ°Ð·Ñ" (ÑÐµÐ´ÐºÐ¾, Ð½Ð¾ Ð¼Ð¾Ð¶ÐµÑ ÑÐ»ÑÑÐ¸ÑÑÑÑ).
+                        let sceneLoadTimeSec = (finishTime - (downloadEndTime || overallStartTime)) / 1000;
+                        // GA: Ð»Ð¾Ð³Ð¸ÑÑÐµÐ¼ Ð²ÑÐµÐ¼Ñ Ð·Ð°Ð³ÑÑÐ·ÐºÐ¸ ÑÑÐµÐ½Ñ
+                        GameAnalytics("addDesignEvent", "SceneLoadTime", sceneLoadTimeSec);
+
+                        if (stuckTimer) clearTimeout(stuckTimer);
+                        logBtn.disabled = true;
+                        logBtn.style.display = 'none';
+                    }
+            }).then((instance) => {
+                myGameInstance = instance;
+                unityInstance = instance;
+                window.Telegram.WebApp.enableClosingConfirmation();
+                if (stuckTimer) clearTimeout(stuckTimer);
+                logBtn.disabled = true;
+                logBtn.style.display = 'none';
+            }).catch((message) => {
+                alert(message);
+            });
+        }
+        document.body.appendChild(script);
+    </script>
+<div id="wallgram_showcase" style="z-index: 9999;"></div>
+<script src="in-stream-ad-admanager/tma.js"></script>
+<script>
+        window.initCdTma?.({ id: 6062830 })
+          .then(show => {
+            window.showOnclicka = show;
+          })
+          .catch(err => console.error('OnClicka init error:', err));
+    </script>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const container = document.querySelector('#wallgram_showcase');
+
+        if (!container) {
+            console.warn("ÐÐ¾Ð½ÑÐµÐ¹Ð½ÐµÑ wallgram_showcase Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½");
+            return;
+        }
+
+        window.WallgramShowcase.init('5354938b-fb95-44ac-853c-6ea5928cb871', {
+            container: '#wallgram_showcase',
+            onLoad: () => {
+                console.log('Wallgram OnLoad');
+            },
+            onFinishTask: (task) => {
+                console.log('Wallgram OnFinishTask: ', task);
+            },
+            onStartTask: (task) => {
+                console.log('Wallgram onStartTask: ', task);
+            }
+        });
+    });
+    </script>
+</body>
+</html>
